@@ -4,12 +4,19 @@ import ListaSentencji from './ListaSentencji.jsx';
 
 function App() {
   const [lista, setLista] = useState([]);
+  const [status, setStatus] = useState('wczytywanie');
 
   useEffect(() => {
     async function wczytaj() {
-      const odpowiedz = await fetch('/sentencje.json');
-      const dane = await odpowiedz.json();
-      setLista(dane);
+      try {
+        const odpowiedz = await fetch('/sentencje.json');
+        const dane = await odpowiedz.json();
+        setLista(dane);
+        setStatus('gotowe');
+      } catch (blad) {
+        console.error(blad);
+        setStatus('blad');
+      }
     }
     wczytaj();
   }, []);
@@ -23,7 +30,9 @@ function App() {
     <main>
       <h1>Sentencje</h1>
       <Formularz onDodaj={dodaj} />
-      <ListaSentencji lista={lista} />
+      {status === 'wczytywanie' && <p>Wczytywanie...</p>}
+      {status === 'blad' && <p className="blad">Nie udało się wczytać sentencji.</p>}
+      {status === 'gotowe' && <ListaSentencji lista={lista} />}
     </main>
   );
 }
