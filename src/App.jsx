@@ -59,5 +59,3 @@ function App() {
 }
 
 export default App;
-```[cite: 18, 19, 20]
-* *Weryfikacja:* Nad treścią tras pojawia się przycisk `Motyw: jasny`, a `ListaSentencji.jsx` nie wymaga żadnych zmian[cite: 18, 20].
